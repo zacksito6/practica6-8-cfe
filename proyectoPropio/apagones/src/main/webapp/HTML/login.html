@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso personal CFE | Red Eléctrica CDMX</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Iconos -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<!--NAVBAR:login-->
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+            <!-- ================= PANEL IZQUIERDO ================= -->
+
+            <aside class="login-aside">
+
+                <div class="aside-deco"></div>
+
+                <div class="aside-content">
+
+                    <span class="aside-badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Acceso restringido
+                    </span>
+
+                    <h1>Portal del personal CFE</h1>
+
+                    <p>
+                        Gestiona reportes, monitorea subestaciones y coordina
+                        a las cuadrillas de atención en la Ciudad de México.
+                    </p>
+
+                    <ul class="aside-list">
+
+                        <li>
+                            <i class="fa-regular fa-clipboard"></i>
+                            Gestión de reportes ciudadanos
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                            Monitoreo de subestaciones
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-truck-field"></i>
+                            Despacho de cuadrillas
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <small class="aside-foot">
+                    Red Eléctrica CDMX · Uso exclusivo de personal autorizado
+                </small>
+
+            </aside>
+
+
+            <!-- ================= FORMULARIO ================= -->
+
+            <section class="login-panel">
+
+                <div class="login-head">
+
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <h2>Iniciar sesión</h2>
+
+                    <p>Ingresa con tu RPE y tu contraseña institucional.</p>
+
+                </div>
+
+
+                <!-- Sesión ya iniciada -->
+
+                <div class="session-box" id="sesionActiva" hidden>
+
+                    <i class="fa-solid fa-circle-check"></i>
+                    Ya iniciaste sesión como <strong id="sesionRpe"></strong>.
+
+                    <br>
+
+                    <button class="btn btn-ghost" type="button" id="cerrarSesion">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+
+                <form id="loginForm" novalidate>
+
+                    <div class="field" id="campoRpe">
+
+                        <label for="rpe">Registro personal de empleado (RPE)</label>
+
+                        <div class="input-icon">
+                            <i class="fa-regular fa-id-badge"></i>
+                            <input
+                                type="text"
+                                id="rpe"
+                                placeholder="Ej. CFE001"
+                                autocomplete="username"
+                                maxlength="10"
+                                autocapitalize="characters"
+                            >
+                        </div>
+
+                        <small class="field-error" id="errRpe"></small>
+
+                    </div>
+
+
+                    <div class="field" id="campoPass">
+
+                        <label for="password">Contraseña</label>
+
+                        <div class="input-icon has-toggle">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Tu contraseña"
+                                autocomplete="current-password"
+                            >
+                            <button
+                                class="toggle-pass"
+                                type="button"
+                                id="verPass"
+                                aria-label="Mostrar contraseña"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <small class="field-error" id="errPass"></small>
+
+                    </div>
+
+
+                    <div class="login-options">
+
+                        <label class="check">
+                            <input type="checkbox" id="recordar">
+                            Recordar mi RPE
+                        </label>
+
+                        <a href="#" id="olvide">¿Olvidaste tu contraseña?</a>
+
+                    </div>
+
+
+                    <div class="form-alert" id="loginAlert" role="alert" hidden></div>
+
+
+                    <button class="btn btn-primary btn-block" type="submit" id="btnLogin">
+                        <span>Iniciar sesión</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+
+                <!-- Solo prototipo: quitar al conectar con el sistema real -->
+
+                <div class="login-demo" id="demoBox">
+                    <strong>Modo demostración</strong><br>
+                    RPE <code>CFE001</code> · Contraseña <code>demo1234</code>
+                </div>
+
+
+                <a class="back-link" href="../index.html">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Volver al inicio
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+<!--FOOTER-->
+
+    <script src="../SCRIPTS/data.js"></script>
+    <script src="../SCRIPTS/common.js"></script>
+    <script src="../SCRIPTS/login.js"></script>
+
+</body>
+</html>

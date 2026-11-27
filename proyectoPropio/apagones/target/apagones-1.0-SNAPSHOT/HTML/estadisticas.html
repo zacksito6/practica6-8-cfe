@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estadísticas | Red Eléctrica CDMX</title>
+
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/consulta.css">
+    <link href="../CSS/extra.css" rel="stylesheet" type="text/css"/>
+    
+    <!-- Librería para las gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="brand-name">
+                <span>Red Eléctrica</span>
+                <strong>CDMX</strong>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="../index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Inicio
+            </a>
+            <a href="mapa.html" class="nav-link">
+                <i class="fa-regular fa-map"></i>
+                Mapa
+            </a>
+            <a href="consulta.html" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Consulta
+            </a>
+            <a href="estadisticas.html" class="nav-link active">
+                <i class="fa-solid fa-chart-column"></i>
+                Estadísticas
+            </a>
+        </nav>
+        <div class="account-wrapper">
+            <button class="account-button" id="accountButton" type="button" aria-haspopup="dialog">
+                <i class="fa-regular fa-user"></i>
+                <span>Acceso personal CFE</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            
+            <div class="account-menu" id="accountMenu">
+                <div class="account-menu-info">
+                    <small>Sesión iniciada como</small>
+                    <strong id="accountMenuName">Operador CFE</strong>
+                </div>
+                <button type="button" id="logoutButton">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ================= ENCABEZADO ================= -->
+        <div class="page-head">
+            <div>
+                <h1>Estadísticas de la red</h1>
+                <p>
+                    Evolución de reportes, causas más frecuentes y tiempos de atención
+                    en la Ciudad de México.
+                </p>
+            </div>
+            <div class="map-tabs keep" id="rangoTabs">
+                <button class="map-tab" data-dias="7" type="button">7 días</button>
+                <button class="map-tab active" data-dias="30" type="button">30 días</button>
+                <button class="map-tab" data-dias="90" type="button">90 días</button>
+            </div>
+        </div>
+
+        <!-- ================= INDICADORES (KPIs) ================= -->
+        <section class="metrics metrics-4" id="kpis"></section>
+
+        <!-- ================= REPORTES POR DÍA + CAUSAS ================= -->
+        <section class="stats-grid">
+            <article class="card">
+                <div class="card-header">
+                    <h2>Reportes por día</h2>
+                    <span class="note" id="subtituloDias" style="margin:0"></span>
+                </div>
+                <div class="card-chart" style="position: relative; height: 260px; width: 100%;"> 
+                    <canvas id="chartReportesPorDia"></canvas>
+                </div>
+                <div class="chart-result" id="resumenDias"></div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>Causas de los reportes</h2>
+                </div>
+                <div class="card-chart" style="position: relative; height: 260px; width: 100%;">
+                    <canvas id="chartCausas"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= ALCALDÍAS + TIEMPO ================= -->
+        <section class="stats-grid even">
+            <article class="card">
+                <div class="card-header">
+                    <h2>Reportes por alcaldía</h2>
+                    <span class="note" style="margin:0">Top 8 del periodo</span>
+                </div>
+                <div class="card-chart" style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="chartAlcaldias"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>Tiempo promedio de atención</h2>
+                    <span class="note" style="margin:0">Horas, últimos 6 meses</span>
+                </div>
+                <div class="card-chart" style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="chartTiempoAtencion"></canvas>
+                </div>
+            </article>
+        </section>
+        
+        <!-- ================= RANKING ================= -->
+        <article class="card">
+            <div class="card-header">
+                <h2>Ranking de alcaldías</h2>
+                <button class="btn btn-ghost" type="button" id="descargarCsv" style="padding:9px 14px">
+                    <i class="fa-solid fa-download"></i>
+                    Descargar CSV
+                </button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="ranking">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-k="nombre">Alcaldía</th>
+                            <th class="sortable" data-k="riesgo">Riesgo</th>
+                            <th class="sortable num" data-k="reportes">Reportes activos</th>
+                            <th class="sortable num" data-k="tiempo">Atención prom.</th>
+                            <th class="sortable num" data-k="subs">Subestaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaRankingBody"></tbody>
+                </table>
+            </div>
+        </article>
+
+        <p class="data-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Datos en tiempo real consultados desde PostgreSQL.
+        </p>
+    </main>
+
+    <!-- ================= MODAL LOGIN ================= -->
+    <div class="login-overlay" id="loginModal" aria-hidden="true">
+        <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <button type="button" class="login-close" id="closeLogin" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="login-logo">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h2 id="loginTitle">Acceso personal CFE</h2>
+            <p class="login-subtitle">
+                Ingresa con tu cuenta institucional para consultar y gestionar reportes.
+            </p>
+            <form id="loginForm" novalidate>
+                <label for="loginUser">Número de empleado</label>
+                <div class="login-field">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="loginUser" placeholder="Ej. CFE1001" autocomplete="username">
+                </div>
+                <label for="loginPass">Contraseña</label>
+                <div class="login-field">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPass" placeholder="Tu contraseña" autocomplete="current-password">
+                    <button type="button" id="togglePass" aria-label="Mostrar contraseña">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+                <div class="login-error" id="loginError" role="alert"></div>
+                <button type="submit" class="login-submit" id="loginSubmit"> 
+                    Iniciar sesión <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <p class="login-hint">
+                <i class="fa-solid fa-circle-info"></i>
+                Versión de demostración &middot; empleado <strong>CFE1001</strong> &middot; contraseña <strong>demo1234</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../SCRIPTS/data.js"></script>
+    <script src="../SCRIPTS/common.js"></script>
+    <script src="../SCRIPTS/estadisticas.js"></script>
+</body>
+</html>
