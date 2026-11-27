@@ -1,12 +1,18 @@
-# Segunda entrega del proyecto
+﻿# Plataforma de Monitoreo de Infraestructura Electrica y Gestion de Reportes de Apagones (CFE)
 
-> **Nota:** Este repositorio corresponde a la segunda entrega del proyecto, enfocado en la corrección de errores, aplicación de parches previos, refactorización general y mejora de la documentación técnica.
+Segunda entrega de la asignatura de **Bases de Datos** (ESCOM - IPN).
 
-## Dinámica de trabajo y versiones
+## Enlaces de los Repositorios y Despliegue
+* **Proyecto Propio (Apagones CFE):** https://github.com/arianaSilva-dev/segunda_Entrega
+* **Fork del Proyecto Asignado (Sismos):** https://github.com/zacksito6/Seismic_Data_Geosciences
+* **Version Estatica Publicada (GitHub Pages):** https://zacksito6.github.io/Seismic_Data_Geosciences/
 
-Debido a los tiempos de entrega y posibles exposiciones, el avance se organizará de la siguiente manera:
+## Ejecucion Local con Docker Compose (Proyecto Propio)
+1. Levantar PostgreSQL 16 y Payara Server 5: `docker compose -f proyectoPropio/docker-compose.yml up -d`
+2. Acceder al formulario web: `http://localhost:8080/apagones/registro.html`
 
-* **Documentación subida hasta el 26 de noviembre de 2026:** Versiones borradores del trabajo (base para revisión/exposición).
-* **Documentación subida posteriormente:** Versiones finales correspondientes a cada etapa de refactorización.
-
-  
+## Entregables Incluidos
+* `proyectoPropio/docker-compose.yml`: Orquestacion de contenedores `cfe_postgres` y `cfe_web`.
+* `proyectoPropio/apagones/src/main/webapp/registro.html` y `RegistroReporteServlet.java`: Interfaz web y Servlet transaccional para insercion en `reporte` y `reporte_por_servicio`.
+* `normalizacion.md`: Analisis formal de 1FN, 2FN, 3FN y FNBC.
+* `algebra.md`: Expresiones de algebra relacional y su traduccion a SQL.
