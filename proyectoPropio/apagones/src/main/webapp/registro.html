@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Reporte de Apagones - CFE</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 650px; margin: 2rem auto; padding: 0 1rem; background: #f4f6f8; }
+        .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        h2 { color: #006341; margin-top: 0; }
+        label { display: block; margin-top: 0.9rem; font-weight: 600; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 1.3rem; background: #006341; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; }
+        button:hover { background: #004d32; }
+        #resultado { margin-top: 1rem; padding: 0.8rem; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Nuevo Reporte de Falla Eléctrica</h2>
+    <form id="formReporte">
+        <label>Folio Institucional (Único)</label>
+        <input type="text" name="folio_institucional" value="REP-2026-0099" required>
+
+        <label>Origen del Reporte</label>
+        <select name="origen_reporte" id="origen" required>
+            <option value="servicio">Por Servicio (Cliente)</option>
+            <option value="ubicacion">Por Ubicación</option>
+            <option value="preventivo">Preventivo</option>
+        </select>
+
+        <div id="datosServicio">
+            <label>Número de Servicio (12 dígitos registrados)</label>
+            <select name="numero_servicio">
+                <option value="010000000001">010000000001 (Transformador 1)</option>
+                <option value="010000000002">010000000002 (Transformador 1)</option>
+                <option value="010000000003">010000000003 (Transformador 2)</option>
+                <option value="020000000001">020000000001 (Transformador 3)</option>
+            </select>
+
+            <label>Teléfono de Contacto</label>
+            <input type="text" name="telefono_contacto" value="5512345678" required>
+        </div>
+
+        <label>Tipo de Falla</label>
+        <select name="tipo_falla" required>
+            <option value="sobrecarga">Sobrecarga</option>
+            <option value="caida_arbol">Caída de árbol</option>
+            <option value="falla_interna">Falla interna</option>
+            <option value="otro">Otro</option>
+        </select>
+
+        <label>Transformador Asociado</label>
+        <select name="id_transformador">
+            <option value="1">1 - TR-GAM-0001 (Lindavista)</option>
+            <option value="2">2 - TR-GAM-0002 (Zacatenco)</option>
+            <option value="3">3 - TR-IZT-0001 (Santa Martha Acatitla)</option>
+        </select>
+
+        <label>Calle</label>
+        <input type="text" name="calle" value="Av. Instituto Politécnico Nacional" required>
+
+        <label>Colonia</label>
+        <input type="text" name="colonia" value="Zacatenco" required>
+
+        <label>Alcaldía</label>
+        <input type="text" name="alcaldia" value="Gustavo A. Madero" required>
+
+        <label>Código Postal (5 dígitos)</label>
+        <input type="text" name="codigo_postal" value="07360" pattern="[0-9]{5}">
+
+        <label>Descripción del Incidente</label>
+        <textarea name="descripcion" rows="3" required>Variación de voltaje y corte intermitente en acometida.</textarea>
+
+        <button type="submit">Registrar Reporte en PostgreSQL</button>
+    </form>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    const origenSel = document.getElementById('origen');
+    const divServ = document.getElementById('datosServicio');
+    origenSel.addEventListener('change', () => {
+        divServ.style.display = origenSel.value === 'servicio' ? 'block' : 'none';
+    });
+
+    document.getElementById('formReporte').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const datos = new URLSearchParams(new FormData(e.target));
+        const res = await fetch('api/reportes/registrar', { method: 'POST', body: datos });
+        const json = await res.json();
+        const box = document.getElementById('resultado');
+        box.style.display = 'block';
+        if (json.ok) {
+            box.style.background = '#d4edda';
+            box.style.color = '#155724';
+            box.textContent = 'Registro exitoso. ID asignado: ' + json.id_reporte + ' | Folio: ' + json.folio;
+        } else {
+            box.style.background = '#f8d7da';
+            box.style.color = '#721c24';
+            box.textContent = 'Error SQL: ' + json.error;
+        }
+    });
+</script>
+</body>
+</html>

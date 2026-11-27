@@ -1,0 +1,35 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: cfe_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cfe
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_cfe:/var/lib/postgresql/data
+      - ./script_bd.sql:/docker-entrypoint-initdb.d/01_script_bd.sql
+      - ./datos_pueba.sql:/docker-entrypoint-initdb.d/02_datos_prueba.sql
+
+  web:
+    image: payara/server-full:5.2022.5-jdk11
+    container_name: cfe_web
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: cfe
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+      - "4848:4848"
+    volumes:
+      - ./apagones/target/apagones-1.0-SNAPSHOT.war:/opt/payara/deployments/apagones.war
+
+volumes:
+  pgdata_cfe:

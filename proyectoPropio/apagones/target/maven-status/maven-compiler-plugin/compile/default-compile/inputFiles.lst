@@ -1,8 +1,9 @@
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\controllers\EstadisticasServlet.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\com\mycompany\apagones\JakartaRestConfiguration.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\com\mycompany\apagones\resources\JakartaEE8Resource.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\controllers\AlcaldiasServlet.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\controllers\ColoniasServlet.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\controllers\LoginServlet.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\config\Conexion.java
-C:\Users\ggarc\OneDrive\Documents\NetBeansProjects\apagones\src\main\java\controllers\ConsultaServlet.java
+/app/src/main/java/controllers/AlcaldiasServlet.java
+/app/src/main/java/controllers/RegistroReporteServlet.java
+/app/src/main/java/controllers/LoginServlet.java
+/app/src/main/java/controllers/ColoniasServlet.java
+/app/src/main/java/com/mycompany/apagones/JakartaRestConfiguration.java
+/app/src/main/java/controllers/EstadisticasServlet.java
+/app/src/main/java/config/Conexion.java
+/app/src/main/java/com/mycompany/apagones/resources/JakartaEE8Resource.java
+/app/src/main/java/controllers/ConsultaServlet.java

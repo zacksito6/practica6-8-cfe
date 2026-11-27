@@ -1,8 +1,9 @@
-controllers\AlcaldiasServlet.class
-controllers\EstadisticasServlet.class
-controllers\ConsultaServlet.class
-controllers\ColoniasServlet.class
-config\Conexion.class
-com\mycompany\apagones\JakartaRestConfiguration.class
-com\mycompany\apagones\resources\JakartaEE8Resource.class
-controllers\LoginServlet.class
+com/mycompany/apagones/resources/JakartaEE8Resource.class
+controllers/EstadisticasServlet.class
+controllers/RegistroReporteServlet.class
+config/Conexion.class
+controllers/ColoniasServlet.class
+controllers/ConsultaServlet.class
+com/mycompany/apagones/JakartaRestConfiguration.class
+controllers/AlcaldiasServlet.class
+controllers/LoginServlet.class
