@@ -1,0 +1,44 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: cfe_practica6_8_db
+    environment:
+      POSTGRES_DB: cfe_practica6_8
+      POSTGRES_USER: cfe_admin
+      POSTGRES_PASSWORD: cfe_pass_prueba
+    volumes:
+      - pgdata_p6_8:/var/lib/postgresql/data
+      - ../proyectoPropio/script_bd.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../proyectoPropio/datos_pueba.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./migraciones/01_normalizacion.sql:/docker-entrypoint-initdb.d/03_migracion.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cfe_admin -d cfe_practica6_8"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  runner:
+    image: python:3.11-alpine
+    container_name: cfe_practica6_8_runner
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      POSTGRES_DB: cfe_practica6_8
+      POSTGRES_USER: cfe_admin
+      POSTGRES_PASSWORD: cfe_pass_prueba
+    volumes:
+      - ./consultas:/app/consultas:ro
+      - ./relax:/app/relax
+    command: >
+      sh -c "
+        apk add --no-cache postgresql-client >/dev/null &&
+        pip install --no-cache-dir psycopg2-binary >/dev/null &&
+        PGPASSWORD=cfe_pass_prueba psql -h db -U cfe_admin -d cfe_practica6_8 -f /app/consultas/ejecutar_todas.sql &&
+        python /app/relax/exportar-grupo.py
+      "
+
+volumes:
+  pgdata_p6_8:
