@@ -1,0 +1,93 @@
+group: CFE_Apagones_Practica6_8
+
+alcaldia = {
+  id_alcaldia, nombre
+  1, 'Gustavo A. Madero'
+  2, 'Iztapalapa'
+}
+
+colonia = {
+  id_alcaldia, nombre_colonia
+  1, 'Lindavista'
+  1, 'Zacatenco'
+  2, 'Santa Martha Acatitla'
+}
+
+subestacion = {
+  id_subestacion, nombre, estado_operativo, latitud, longitud
+  1, 'SE Magdalena de las Salinas', 'en_operacion', 19.495000, -99.118000
+  2, 'SE Iztapalapa Norte', 'en_operacion', 19.360000, -99.050000
+}
+
+transformador = {
+  id_transformador, numero_serie_cfe, capacidad_kva, tipo_instalacion, id_subestacion, id_alcaldia, nombre_colonia
+  1, 'TR-GAM-0001', 75.00, 'poste', 1, 1, 'Lindavista'
+  2, 'TR-GAM-0002', 112.50, 'poste', 1, 1, 'Zacatenco'
+  3, 'TR-IZT-0001', 150.00, 'pedestal', 2, 2, 'Santa Martha Acatitla'
+}
+
+suministro = {
+  numero_servicio, id_transformador
+  '010000000001', 1
+  '010000000002', 1
+  '010000000003', 2
+  '020000000001', 3
+}
+
+cuadrilla = {
+  id_cuadrilla, codigo_cuadrilla, zona, estatus_disponibilidad
+  1, 'CUA-GAM-01', 'Gustavo A. Madero', 'disponible'
+  2, 'CUA-IZT-01', 'Iztapalapa', 'disponible'
+}
+
+tecnico = {
+  id_tecnico, nombre, rol, id_cuadrilla
+  1, 'Luis RamÃ­rez', 'responsable', 1
+  2, 'Marta Soto', 'integrante', 1
+  3, 'IvÃ¡n Cruz', 'responsable', 2
+  4, 'Rosa PeÃ±a', 'integrante', 2
+}
+
+tecnico_especialidad = {
+  id_tecnico, especialidad
+  1, 'media tensiÃ³n'
+  1, 'transformadores'
+  2, 'redes subterrÃ¡neas'
+  3, 'transformadores'
+}
+
+supervisor = {
+  id_supervisor, nombre
+  1, 'Gabriela NÃºÃ±ez'
+}
+
+reporte = {
+  id_reporte, folio_institucional, origen_reporte, tipo_falla, estatus, colonia, alcaldia, id_transformador
+  1, 'REP-2026-0001', 'servicio', 'falla_interna', 'registrado', 'Lindavista', 'Gustavo A. Madero', 1
+  2, 'REP-2026-0002', 'ubicacion', 'caida_arbol', 'registrado', null, null, null
+  3, 'REP-2026-0003', 'preventivo', 'sobrecarga', 'registrado', null, null, 3
+  10, 'REP-2026-0010', 'servicio', 'falla_interna', 'registrado', 'Zacatenco', 'Gustavo A. Madero', 2
+  11, 'REP-2026-0011', 'servicio', 'otro', 'en_proceso', 'Santa Martha Acatitla', 'Iztapalapa', 3
+  20, 'REP-2026-0020', 'ubicacion', 'caida_arbol', 'asignado', 'Lindavista', 'Gustavo A. Madero', 1
+  21, 'REP-2026-0021', 'ubicacion', 'sobrecarga', 'registrado', 'Santa Martha Acatitla', 'Iztapalapa', null
+  30, 'REP-2026-0030', 'preventivo', 'sobrecarga', 'registrado', 'Lindavista', 'Gustavo A. Madero', 1
+  31, 'REP-2026-0031', 'preventivo', 'sobrecarga', 'en_proceso', 'Zacatenco', 'Gustavo A. Madero', 2
+}
+
+reporte_por_servicio = {
+  id_reporte, telefono_contacto, medio_reporte, numero_servicio
+  1, '5555559999', 'telefono', '010000000001'
+  10, '5555123456', 'app', '010000000003'
+  11, '5557890123', 'telefono', '020000000001'
+}
+
+orden_trabajo = {
+  id_orden, id_reporte, prioridad, id_cuadrilla
+  1, 1, 'alta', 1
+  2, 3, 'media', null
+}
+
+auditoria_atencion = {
+  id_orden, id_supervisor, cumple_sla
+  1, 1, 'true'
+}
